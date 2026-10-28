@@ -8,7 +8,6 @@ import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
 import {
   ShieldCheck,
-  CreditCard,
   Banknote,
   ArrowRight,
   ShoppingBag,
@@ -24,6 +23,7 @@ import {
   X,
   QrCode,
   Sparkles,
+  Smartphone,
 } from "lucide-react";
 import { getStoredCart, calculateCartSummary, clearCart } from "@/lib/cart";
 import { CartItem } from "@/types";
@@ -233,12 +233,27 @@ export default function CheckoutPage() {
           throw new Error(payData.error || "Failed to initialize payment gateway order.");
         }
 
+        const targetUpiId = payData.upiId || "8688367177@ybl";
+        const targetUpiName = payData.upiName || "chocii 4 u";
+
+        // If mobile device, enroute directly to PhonePe app
+        if (typeof window !== "undefined" && /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+          const phonePeUrl = `phonepe://pay?pa=${encodeURIComponent(targetUpiId)}&pn=${encodeURIComponent(
+            targetUpiName
+          )}&am=${data.order.total}&cu=INR&tn=${encodeURIComponent(`Order ${data.order.orderNumber}`)}`;
+          try {
+            window.location.href = phonePeUrl;
+          } catch (e) {
+            console.warn("Could not launch PhonePe deep-link directly:", e);
+          }
+        }
+
         setPaymentModalData({
           orderId: data.order.id,
           orderNumber: data.order.orderNumber,
           totalAmount: data.order.total,
-          upiId: payData.upiId || "8688367177@okbizaxis",
-          upiName: payData.upiName || "chocii 4 u",
+          upiId: targetUpiId,
+          upiName: targetUpiName,
           isConfigured: Boolean(payData.isConfigured),
           keyId: payData.keyId,
           razorpayOrderId: payData.razorpayOrderId,
@@ -406,12 +421,12 @@ export default function CheckoutPage() {
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Online Payment (UPI, Cards, NetBanking) */}
+                  {/* Online Payment (PhonePe & Instant UPI) */}
                   <label
                     onClick={() => setPaymentMethod("ONLINE")}
                     className={`flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${
                       paymentMethod === "ONLINE"
-                        ? "border-caramel-500 bg-caramel-500/15 ring-1 ring-caramel-500 shadow-md"
+                        ? "border-[#5f259f] bg-[#5f259f]/15 ring-1 ring-[#5f259f] shadow-md"
                         : "border-white/10 bg-cocoa-950/40 hover:border-white/20"
                     }`}
                   >
@@ -420,20 +435,20 @@ export default function CheckoutPage() {
                       name="payment"
                       checked={paymentMethod === "ONLINE"}
                       onChange={() => setPaymentMethod("ONLINE")}
-                      className="mt-1 text-caramel-500 focus:ring-caramel-500"
+                      className="mt-1 text-[#5f259f] focus:ring-[#5f259f]"
                     />
                     <div>
                       <div className="flex items-center gap-2">
-                        <CreditCard className="w-4 h-4 text-caramel-400" />
+                        <Smartphone className="w-4 h-4 text-[#c88dff]" />
                         <span className="text-xs font-bold text-cream-100">
-                          Instant UPI & Online Payment
+                          PhonePe & Instant UPI
                         </span>
                       </div>
                       <p className="text-[11px] text-cream-300/70 mt-1">
-                        Pay via Google Pay, PhonePe, Paytm, dynamic UPI QR, or Debit/Credit Cards.
+                        1-tap direct enroute to PhonePe, Google Pay, Paytm, or scan QR. Cards are not accepted.
                       </p>
                       <span className="inline-block mt-2 text-[10px] uppercase font-bold tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full font-mono">
-                        Instant Confirmation
+                        Direct to 8688367177@ybl
                       </span>
                     </div>
                   </label>
@@ -624,11 +639,11 @@ export default function CheckoutPage() {
                 {loading ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" />
-                    Connecting to Payment Gateway...
+                    Enrouting to PhonePe / UPI...
                   </>
                 ) : paymentMethod === "ONLINE" ? (
                   <>
-                    Proceed to Pay (₹{finalGrandTotal})
+                    Pay with PhonePe / UPI (₹{finalGrandTotal})
                     <ArrowRight className="w-4 h-4" />
                   </>
                 ) : (

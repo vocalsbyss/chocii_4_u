@@ -66,7 +66,7 @@ export async function getStoreUpiDetails(): Promise<StoreUpiDetails> {
     const upiId =
       keyMap.storeUpiId?.trim() ||
       process.env.STORE_UPI_ID?.trim() ||
-      "8688367177@okbizaxis";
+      "8688367177@ybl";
     const upiName =
       keyMap.storeUpiName?.trim() ||
       keyMap.brandName?.trim() ||
@@ -74,7 +74,7 @@ export async function getStoreUpiDetails(): Promise<StoreUpiDetails> {
     return { upiId, upiName };
   } catch {
     return {
-      upiId: process.env.STORE_UPI_ID || "8688367177@okbizaxis",
+      upiId: process.env.STORE_UPI_ID || "8688367177@ybl",
       upiName: "chocii 4 u",
     };
   }

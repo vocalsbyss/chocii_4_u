@@ -36,7 +36,7 @@ export async function GET() {
           settings.instagramUrl || "https://instagram.com/chocii4u.official",
         razorpayKeyId: activeKeyId,
         razorpayKeySecret: activeKeySecret ? "••••••••••••" : "",
-        storeUpiId: settings.storeUpiId || process.env.STORE_UPI_ID || "8688367177@okbizaxis",
+        storeUpiId: settings.storeUpiId || process.env.STORE_UPI_ID || "8688367177@ybl",
         storeUpiName: settings.storeUpiName || settings.brandName || "chocii 4 u",
       },
     });
@@ -56,7 +56,7 @@ export async function GET() {
         instagramUrl: "https://instagram.com/chocii4u.official",
         razorpayKeyId: process.env.RAZORPAY_KEY_ID || "",
         razorpayKeySecret: "",
-        storeUpiId: process.env.STORE_UPI_ID || "8688367177@okbizaxis",
+        storeUpiId: process.env.STORE_UPI_ID || "8688367177@ybl",
         storeUpiName: "chocii 4 u",
       },
     });

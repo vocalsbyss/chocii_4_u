@@ -17,7 +17,7 @@ export default function AdminSettingsPage() {
     instagramUrl: "https://instagram.com/chocii4u.official",
     razorpayKeyId: "",
     razorpayKeySecret: "",
-    storeUpiId: "8688367177@okbizaxis",
+    storeUpiId: "8688367177@ybl",
     storeUpiName: "chocii 4 u",
   });
 
@@ -286,14 +286,14 @@ export default function AdminSettingsPage() {
           </div>
 
           <p className="text-xs text-cream-300/70">
-            Configure direct UPI (Google Pay, PhonePe, Paytm QR) and Razorpay gateway credentials. When configured here, customer payments work immediately without needing server redeploys.
+            Configure direct PhonePe & UPI ID (8688367177@ybl) and payment preferences. All online orders are routed directly through PhonePe and UPI apps. Cards are disabled by default.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label className="text-xs font-bold uppercase tracking-wider text-cream-200 flex items-center gap-1.5">
                 <QrCode className="w-3.5 h-3.5 text-caramel-400" />
-                Store UPI ID (VPA)
+                Store UPI ID (PhonePe / VPA)
               </label>
               <input
                 type="text"
@@ -301,11 +301,11 @@ export default function AdminSettingsPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, storeUpiId: e.target.value })
                 }
-                placeholder="e.g. 8688367177@okbizaxis or 8688367177@ybl"
+                placeholder="8688367177@ybl"
                 className="w-full bg-cocoa-950/80 border border-white/10 rounded-xl px-4 py-3 text-xs text-cream-100 focus:outline-none focus:border-caramel-500 font-mono"
               />
               <p className="text-[11px] text-cream-300/40">
-                Used to generate dynamic instant UPI QR codes and 1-tap PhonePe/GPay links.
+                Directly enroutes customers to PhonePe app and generates dynamic QR code for 8688367177@ybl.
               </p>
             </div>
 
