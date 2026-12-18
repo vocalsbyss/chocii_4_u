@@ -85,7 +85,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cocoa-950 flex items-center justify-center text-cream-100">
+      <div className="admin-portal min-h-screen bg-cocoa-950 flex items-center justify-center text-cream-100">
         <div className="text-center space-y-3">
           <RefreshCw className="w-8 h-8 text-caramel-400 animate-spin mx-auto" />
           <p className="text-sm font-medium">Authenticating Admin Portal...</p>
@@ -140,7 +140,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   ];
 
   return (
-    <div className="min-h-screen bg-cocoa-950 text-cream-100 flex flex-col md:flex-row">
+    <div className="admin-portal min-h-screen bg-cocoa-950 text-cream-100 flex flex-col md:flex-row">
       {/* Sidebar - Desktop */}
       <aside className="hidden md:flex flex-col w-64 bg-cocoa-900 border-r border-caramel-500/20 shrink-0 select-none">
         {/* Brand Header */}
